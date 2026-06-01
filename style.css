@@ -1,0 +1,378 @@
+/* --- Smooth Theme Transitions --- */
+body, 
+.navbar, 
+.content-box, 
+.image-slot, 
+.nav-links a,
+.dark-toggle-btn {
+    /* Transitions colors over 0.5 seconds to prevent sudden flashing */
+    transition: background-color 0.5s ease, 
+                color 0.5s ease, 
+                border-color 0.5s ease, 
+                box-shadow 0.5s ease;
+}
+
+/* --- Global Styles & Typography --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* Enables native buttery smooth scrolling */
+}
+
+/* Page Intro Fade-In Animation */
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page Outro Fade-Out Animation */
+@keyframes pageFadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-12px); }
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.6;
+    color: #222;
+    padding-bottom: 60px;
+    opacity: 0; /* Starts hidden for the animation entry */
+    animation: pageFadeIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    
+    /* Set relative so our background images anchor properly */
+    position: relative;
+    min-height: 100vh;
+}
+
+body.fade-out {
+    animation: pageFadeOut 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* --- RGB Semi-Transparent Edge Gradient (Foreground) --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* Keeps site from overextending horizontally */
+    height: 100%;
+    /* Soft overlays of Green, Pink, and Blue */
+    background: radial-gradient(
+        circle at center,
+        transparent 40%,
+        rgba(46, 125, 50, 0.03) 65%, 
+        rgba(194, 24, 91, 0.04) 85%, 
+        rgba(25, 118, 210, 0.06) 100% 
+    );
+    pointer-events: none; /* Allows user to click through */
+    z-index: 9999;
+}
+
+/* --- Custom Background Images (The Semi-Transparent Layer) --- */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Keeps the images firmly behind all your content and colors */
+    opacity: 0.35; /* 15% opacity so it acts as a watermark, preserving theme colors */
+    background-size: contain; /* Shrinks image to fit without cropping */
+    background-repeat: no-repeat; /* Prevents ugly tiling */
+    background-position: center;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Linking the custom background images */
+body.home-page::after { background-image: url('main\ page.jpg'); }
+body.female-page::after { background-image: url('Female.jpg'); }
+body.male-page::after { background-image: url('malew.jpg'); }
+
+/* --- Dynamic Themes Based on Page Class (Solid Background Colors) --- */
+body.home-page { background-color: #e8f5e9; }
+body.home-page .content-box { border: 4px solid #2e7d32; }
+
+body.female-page { background-color: #fce4ec; }
+body.female-page .content-box { border: 4px solid #c2185b; }
+
+body.male-page { background-color: #e3f2fd; }
+body.male-page .content-box { border: 4px solid #1976d2; }
+
+/* --- Navigation Bar (Centered Upgrade) --- */
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* Splitting the bar into three distinct columns */
+    align-items: center;
+    background-color: #ffffff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.navbar .logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    justify-self: start; /* Holds the logo tight to the left side */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    justify-content: center; /* Locks selection bar perfectly center on screen */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-size: 1.1rem;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #000;
+    font-weight: bold;
+    border-bottom: 2px solid #000;
+}
+
+/* --- Layout Wrapper & Structural Boxes --- */
+.wrapper {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 12px; /* Tucked slightly closer to accommodate the disclaimer */
+    font-size: 2.5rem;
+}
+
+/* Brand New Styling Block for the Footnote Disclaimer */
+.page-disclaimer {
+    text-align: center;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #666; /* Softer gray text for light mode */
+    max-width: 850px;
+    margin: 0 auto 40px auto; /* Creates clean spacing between disclaimer and content boxes */
+    line-height: 1.5;
+    padding: 0 15px;
+    transition: color 0.5s ease;
+}
+
+.content-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    flex: 1;
+}
+
+.content-box h1, .content-box h2, .content-box h3 { margin-bottom: 15px; }
+.content-box hr { margin-bottom: 20px; border: 0; border-top: 1px solid #ddd; }
+.content-box p { 
+    margin-bottom: 15px; 
+    font-size: 1.15rem; 
+    text-align: left; /* Changed from justify to fix layout gaps on shorter passages */
+}
+
+/* --- Alternating Layouts for Cards --- */
+.card-section {
+    display: flex;
+    align-items: flex-start; /* Changed to flex-start so text matches neatly with the top of images */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.card-section:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.image-slot {
+    flex: 0 0 250px;
+    height: 250px;
+    background-color: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Fits the entire character image inside the box safely */
+}
+
+/* --- Button Styling --- */
+.read-more-btn {
+    font-family: "Times New Roman", Times, serif;
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.read-more-btn:hover {
+    background: #000;
+}
+
+/* --- Smooth Transitions for "Read More" Hidden Elements --- */
+.more-text {
+    display: inline-block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    vertical-align: top;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.more-text.show {
+    max-height: 300px;
+    opacity: 1;
+    margin-top: 5px;
+}
+
+/* --- Dark Mode Toggle Button --- */
+.dark-toggle-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    justify-self: end; /* Snaps toggle button comfortably to the right corner of the grid layout */
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.dark-toggle-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* --- Dark Mode Global Overrides --- */
+body.dark-mode {
+    color: #f0f0f0; 
+}
+
+/* Soft off-white disclaimer tone for Dark Mode visibility */
+body.dark-mode .page-disclaimer {
+    color: #b0b0b0;
+}
+
+/* Make background images even fainter in Dark Mode to protect text readability */
+body.dark-mode::after {
+    opacity: 0.08; 
+}
+
+/* Dark Navbar, Content Boxes, and Image Slots */
+body.dark-mode .navbar,
+body.dark-mode .content-box,
+body.dark-mode .image-slot {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .nav-links a {
+    color: #bbb;
+}
+body.dark-mode .nav-links a:hover, 
+body.dark-mode .nav-links a.active {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+body.dark-mode .dark-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Dark Mode Page Backgrounds --- */
+body.home-page.dark-mode { background-color: #111a12; }
+body.female-page.dark-mode { background-color: #1a1114; }
+body.male-page.dark-mode { background-color: #11151a; }
+
+/* Adjust the RGB edge gradient for dark mode so it isn't too harsh */
+body.dark-mode::before {
+    background: radial-gradient(
+        circle at center,
+        transparent 30%,
+        rgba(46, 125, 50, 0.08) 65%,
+        rgba(194, 24, 91, 0.09) 85%,
+        rgba(25, 118, 210, 0.12) 100%
+    );
+}
+
+/* =========================================================================
+   HOME PAGE EXCLUSIVES: GLASSMORPHISM & ARTWORK VISIBILITY
+   ========================================================================= */
+
+/* 1. Reveal the Home Page Background Art */
+body.home-page::after {
+    opacity: 1; /* Brings the background image to full visibility */
+}
+
+/* Dim it just a bit in dark mode so bright artwork doesn't strain the eyes */
+body.home-page.dark-mode::after {
+    opacity: 0.4; 
+}
+
+/* 2. Frosted Glass Effect for the Main Text Box */
+body.home-page .content-box {
+    background-color: rgba(255, 255, 255, 0.75); /* 75% solid white */
+    backdrop-filter: blur(6px); /* Blurs the artwork directly behind the box so text stays readable */
+    -webkit-backdrop-filter: blur(6px); /* Safari support */
+}
+
+/* 3. Frosted Glass Effect for Dark Mode */
+body.home-page.dark-mode .content-box {
+    background-color: rgba(30, 30, 30, 0.80); /* 80% solid dark gray */
+}
+
+/* --- Dark Mode Ambient Floating Stars --- */
+#star-container {
+    position: absolute; /* Changed from fixed so it spans the whole scrollable page */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    z-index: 9998; 
+    overflow: hidden;
+}
+
+.floating-star {
+    position: absolute; /* Absolute relative to the fixed container layer */
+    color: rgba(255, 255, 255, 0.65);
+    pointer-events: none;
+    font-size: var(--star-size, 12px);
+    font-family: serif;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+    animation: floatStar var(--duration, 3s) ease-in-out forwards;
+}
+
+@keyframes floatStar {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.5);
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) translateX(var(--move-x, 10px)) rotate(var(--rotation, 35deg)) scale(1.2);
+    }
+}
